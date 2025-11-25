@@ -14,3 +14,4 @@ Arquivos principais:
 - `systemd/*.service` — arquivos de serviço para systemd
 
 Configs sensiveis (tokens, senhas, etc.) ficam em `iot_config.cfg` (não versionado).
+# IoT
