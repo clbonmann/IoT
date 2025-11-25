@@ -1,0 +1,15 @@
+[Unit]
+Description=Agregador IoT (temperatura, umidade, chuva, sensação térmica)
+After=network.target mosquitto.service
+Wants=mosquitto.service
+
+[Service]
+ExecStart=/usr/bin/python3 /home/debian/aggregador_iot.py
+WorkingDirectory=/home/debian
+User=debian
+Group=debian
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Bridge MQTT Local -> ThingsBoard Cloud
+After=network.target mosquitto.service aggregador.service
+Wants=mosquitto.service aggregador.service
+
+[Service]
+ExecStart=/usr/bin/python3 /home/debian/tb_bridge.py
+WorkingDirectory=/home/debian
+User=debian
+Group=debian
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Bridge MQTT Local -> EMQX (Graduacao)
+After=network.target mosquitto.service aggregador.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=debian
+Group=debian
+WorkingDirectory=/home/debian
+ExecStart=/usr/bin/python3 /home/debian/projeto_iot_bridge.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
